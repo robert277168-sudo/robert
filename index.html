@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doormood.com - #1 Apps and Games Online Resurces Gen Tool</title>
+    <meta http-equiv="content-language" content="en">
+    <meta name="description" content="doormood is a worldwide, free and updated app generation website. doormood offers the latest and most updated app and game tweaks, completely online and free of charge! Users can access a wide variety of app and game modifications without any cost or registration requirements. The platform is designed to be accessible to all, providing a convenient way for users to enhance their mobile experiences.">
+    <meta name="keywords" content="doormood, good appx, doormood.com, good appx com, doormood com">
+    <meta name="author" content="doormood.com">
+    <meta name="copyright" content="doormood.com">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://doormood.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0WHVDX6DE9"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-0WHVDX6DE9');
+</script>
+
+<body>
+    <div class="container">
+        <h1>Welcome to the website doormood.com</h1>
+
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+
+        <div class="grid" id="grid">
+            <!-- Cards will be inserted here by JavaScript -->
+        </div>
+
+        <div class="no-results" id="noResults">
+            No games found matching "<span id="searchTerm"></span>"
+        </div>
+    </div>
+
+    <script>
+        const niches = [{
+                title: 'apps',
+                image: 'images/apps.png',
+                link: 'https://doormood.com/today/apps'
+            },
+            {
+                title: 'game',
+                image: 'images/game.png',
+                link: 'https://doormood.com/today/game'
+            },
+            {
+                title: 'top paid',
+                image: 'images/top paid.png',
+                link: 'https://doormood.com/today/appstoppaid'
+            },
+            {
+                title: 'book',
+                image: 'images/book.png',
+                link: 'https://doormood.com/today/book'
+            },
+
+        ];
+
+        const grid = document.getElementById('grid');
+        const searchInput = document.querySelector('.search-input');
+        const noResults = document.getElementById('noResults');
+        const searchTermSpan = document.getElementById('searchTerm');
+
+        function createCard(niche) {
+            return `
+            <div class="card">
+                <div class="image-container">
+                    <a href="${niche.link}">
+                        <img src="${niche.image}" alt="${niche.title}">
+                    </a>
+                </div>
+                <div class="card-title">
+                    <h3>${niche.title}</h3>
+                </div>
+            </div>
+        `;
+        }
+
+        function renderCards(items) {
+            grid.innerHTML = items.map(createCard).join('');
+            noResults.style.display = items.length === 0 ? 'block' : 'none';
+            searchTermSpan.textContent = searchInput.value;
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const filteredNiches = niches.filter(niche =>
+                niche.title.toLowerCase().startsWith(searchTerm)
+            );
+            renderCards(filteredNiches);
+        });
+
+
+        // Initial render
+        renderCards(niches);
+    </script>
+</body>
+
+</html>
